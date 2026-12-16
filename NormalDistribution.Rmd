@@ -1,0 +1,96 @@
+---
+title: "Normal distribution"
+author: "A. Blejec"
+date: "Sunday, December 7, 2014"
+output: ioslides_presentation
+runtime: shiny
+---
+
+## Shiny Presentation
+
+This R Markdown presentation is made interactive using Shiny. The viewers of the presentation can change the assumptions underlying what's presented and see the results immediately. 
+
+To learn more, see [Interactive Documents](http://rmarkdown.rstudio.com/authoring_shiny.html).
+
+## Description and purpose
+
+- use sliders to change parameters
+- check how parameters influence the position and spread (first slide)
+- check how parameters influence the cumulative distribution (second slide)
+
+
+## Normal distribution
+
+```{r, echo=FALSE}
+inputPanel(
+  sliderInput("mean", label = "Mean:",
+              min = -5, max = 5, value = 0, step = 0.2),
+  
+  sliderInput("sd", label = "Standard deviation:",
+              min = 0.2, max = 2, value = 1, step = 0.2)
+)
+
+renderPlot({
+  par(mar=c(3,3,3,3),cex.axis=2)
+  x <- seq(-10,10,0.1)
+  q <- -3:3
+  if(interactive()) input <- list(mean=1,sd=1)
+  mu <- input$mean
+  sd <- input$sd
+  plot(x,dnorm(x),lwd=3,col="grey",xlim=range(x),type="l",ylim=c(0,1),ylab="Density",bty="n",axes=FALSE)
+  lines(x,dnorm(x,mu,sd),lwd=3,col="blue")
+  axis(1)
+axis(3,at=mu+q*sd,labels=q,col="red")
+abline(v=mu+c(-3,0,3)*sd,lty=3)
+abline(h=0)
+mtext(side=3,line=1,at =mu+(min(q)-2)*sd ,"z:",cex=2)
+legend("topright",legend=c("N( 0 , 1 )",paste("N(",round(mu,1),",",round(sd,1),")")),lwd=3,col=c("grey","blue"),cex=2,bty="n")
+})
+
+```
+
+## Cumulative normal distribution
+
+```{r, echo=FALSE}
+
+inputPanel(
+  sliderInput("mean2", label = "Mean:",
+              min = -5, max = 5, value = 0, step = 0.2),
+  
+  sliderInput("sd2", label = "Standard deviation:",
+              min = 0.2, max = 2, value = 1, step = 0.2)
+)
+
+renderPlot({
+  par(mfrow=c(2,1),mar=c(3,3,3,3),cex.axis=2)
+  x <- seq(-10,10,0.1)
+  q <- -3:3
+    mu <- input$mean2
+  sd <- input$sd2
+  plot(x,dnorm(x),lwd=3,col="grey",xlim=range(x),type="l",ylim=c(0,1),ylab="Density",bty="n",axes=FALSE)
+  lines(x,dnorm(x,mu,sd),lwd=3,col="blue")
+  axis(1)
+axis(3,at=mu+q*sd,labels=q,col="red")
+abline(v=mu+c(-3,0,3)*sd,lty=3)
+abline(h=0)
+mtext(side=3,line=1,at =mu+(min(q)-2)*sd ,"z:",cex=2)
+legend("topright",legend=c("N( 0 , 1 )",paste("N(",round(mu,1),",",round(sd,1),")")),lwd=3,col=c("grey","blue"),cex=2,bty="n")
+#
+# Kumulativa
+#
+
+plot(x,pnorm(x),lwd=3,col="grey",xlim=range(x),type="l",ylab="Cumulative\nprobability",bty="n",axes=FALSE)
+lines(x,pnorm(x,mu,sd),lwd=3,col="darkgreen")
+axis(3,at=mu+q*sd,labels=q,col="red")
+axis(1)
+abline(v=mu+c(-3,0,3)*sd,lty=3,lwd=2)
+mtext(side=3,line=1,at =mu+(min(q)-2)*sd ,"z:",cex=2)
+})
+
+```
+
+
+
+
+
+
